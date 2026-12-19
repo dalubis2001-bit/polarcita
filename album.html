@@ -3,87 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El álbum de Polarcita</title>
+<title>El baúl de Polarcita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7e1e6;--bg2:#efc9d2;--ink:#2d1b22;--soft:#7a5562;--red:#c8243c;--card:#fffdf9}
+:root{--bg:#3a0c1d;--bg2:#1c0710;--wine:#5c1530;--gold:#f2c14e;--gold2:#c98f1f;--pink:#ff9ec0;--rose:#ff5c8a;--cream:#fff8ef;--ink:#2d1b22;--soft:#f3d6df}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#6e1838 0%,var(--bg) 40%,var(--bg2) 100%) fixed;color:var(--soft);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
 
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));padding:36px 16px 28px}
-.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:230px}}
-h1{margin:0;font:700 clamp(44px,8vw,72px)/1.02 Caveat,cursive;color:var(--red)}
-.hero p{margin:10px 0 20px;color:var(--soft);font-size:17px;max-width:34em}
-.add{min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(200,36,60,.3)}
-.back{display:inline-block;margin-left:14px;color:var(--red);font-weight:700}
-.note{font-size:14px;color:var(--soft);margin-top:12px;min-height:1em}
-.hero svg{width:100%;height:auto}
+<style>
+.hero{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:28px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;min-height:min(640px,92vh)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:auto;padding-top:18px}.hero .chest{order:-1}}
+.kicker{font:700 26px Caveat,cursive;color:var(--pink);margin:0}
+h1{margin:2px 0 0;font:700 clamp(54px,9vw,96px)/.95 Caveat,cursive;color:var(--cream);text-shadow:0 4px 30px rgba(255,92,138,.45)}
+h1 span{color:var(--gold);display:block}
+.lead{margin:16px 0 22px;font-size:17px;max-width:30em;color:var(--soft)}
+@media(max-width:820px){.lead{margin-inline:auto}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.btns{justify-content:center}}
+.btn{min-height:50px;padding:0 24px;border-radius:25px;border:0;font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.main{background:linear-gradient(180deg,#ffd77a,var(--gold2));color:#3a0c1d;box-shadow:0 8px 24px rgba(242,193,78,.35),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.alt{background:rgba(255,255,255,.08);color:var(--cream);border:1.5px solid rgba(255,255,255,.25)}
+.btn.alt:hover{background:rgba(255,255,255,.15)}
+.stats{margin-top:22px;display:flex;gap:26px;flex-wrap:wrap}
+@media(max-width:820px){.stats{justify-content:center}}
+.stats div{font-size:14px;color:var(--soft)}
+.stats b{display:block;font:700 40px/1 Caveat,cursive;color:var(--gold)}
+.note{margin-top:10px;font-size:14px;color:var(--pink);min-height:1.2em}
+.back{color:var(--soft);font-size:15px;margin-top:14px;display:inline-block}
 
-.wall{max-width:1240px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:34px 26px}
-.pol{background:var(--card);padding:12px 12px 0;box-shadow:0 10px 24px rgba(60,20,30,.18);border:0;text-align:left;color:#3b2a22;transition:transform .25s;position:relative}
-.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03)!important;z-index:2}
-.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
-.pol .cap{font:700 23px/1.15 Caveat,cursive;padding:10px 2px 4px;min-height:2.3em;overflow-wrap:anywhere}
-.pol .dt{font-size:13px;color:#8a6f62;padding:0 2px 12px}
-.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(244,143,177,.6)}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--soft)}
-.empty b{display:block;font:700 34px Caveat,cursive;color:var(--red)}
+.chest{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chest svg{width:min(100%,520px);height:auto;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.glow{transform-origin:260px 250px;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.65;transform:scale(1.06)}}
+.lid{transform-box:view-box;transform-origin:260px 210px;transform:translate(-6px,-110px) rotate(-8deg);transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+.chest.shut .lid{transform:rotate(0)}
+.chest.shake svg{animation:shake .6s}
+@keyframes shake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+.fly{position:absolute;left:50%;top:44%;width:54px;height:64px;background:#fff;padding:5px 5px 14px;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none}
+.fly i{display:block;width:100%;height:100%}
+.go .fly{animation:fly 2.4s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0) rotate(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.4)}}
+.tap{position:absolute;bottom:2%;font:700 20px Caveat,cursive;color:var(--pink);opacity:.9}
+</style>
+<header class="hero">
+  <div>
+    <p class="kicker">Feliz Navidad</p>
+    <h1>El baúl de <span>Polarcita</span></h1>
+    <p class="lead">Un lugar solo tuyo para guardar los momentos que capturas con tu camarita. Cada foto que imprimas, tómale una foto con el celular, guárdala aquí y escríbele lo que quieras recordar.</p>
+    <div class="btns">
+      <button class="btn main" id="addBtn" type="button">Guardar una foto</button>
+      <button class="btn alt" id="randBtn" type="button">Sacar un recuerdo</button>
+    </div>
+    <div class="stats"><div><b id="nFotos">0</b>recuerdos guardados</div><div><b id="nMeses">0</b>meses de fotos</div></div>
+    <div class="note" id="note">Abriendo el baúl…</div>
+    <a class="back" href="index.html">← Volver a la carta</a>
+  </div>
 
-dialog{border:0;border-radius:14px;padding:0;background:var(--card);color:#2d1b22;width:min(94vw,460px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(30,10,18,.55)}
+  <div class="chest shut" id="chest" role="button" tabindex="0" aria-label="Abrir el baúl y sacar un recuerdo al azar">
+    <span class="spark" style="left:18%;top:20%"></span><span class="spark" style="left:80%;top:14%;animation-delay:.6s"></span><span class="spark" style="left:88%;top:52%;animation-delay:1.2s"></span><span class="spark" style="left:10%;top:56%;animation-delay:.9s"></span>
+    <div class="fly" style="--x:-210px;--y:-190px;--r:-24deg"><i style="background:#f3c6cf"></i></div>
+    <div class="fly" style="--x:-30px;--y:-250px;--r:8deg;animation-delay:.15s"><i style="background:#1c3b55"></i></div>
+    <div class="fly" style="--x:150px;--y:-200px;--r:22deg;animation-delay:.3s"><i style="background:#2f6b4f"></i></div>
+    <div class="fly" style="--x:-160px;--y:-60px;--r:-12deg;animation-delay:.45s"><i style="background:#ffb7cf"></i></div>
+    <div class="fly" style="--x:170px;--y:-70px;--r:14deg;animation-delay:.6s"><i style="background:#2b2140"></i></div>
+    <svg viewBox="0 0 520 440" aria-hidden="true">
+      <defs>
+        <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9ec0" stop-opacity=".45"/><stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a2b"/><stop offset="1" stop-color="#5a2c18"/></linearGradient>
+        <linearGradient id="wood2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a65d36"/><stop offset="1" stop-color="#743c22"/></linearGradient>
+        <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c98f1f"/></linearGradient>
+      </defs>
+      <ellipse class="glow" cx="260" cy="230" rx="230" ry="150" fill="url(#gl)"/>
+      <ellipse cx="260" cy="412" rx="210" ry="18" fill="rgba(0,0,0,.35)"/>
+      <!-- interior -->
+      <path d="M92 222 L428 222 L410 250 L110 250 Z" fill="#2a0a14"/>
+      <!-- polaroids peeking -->
+      <g transform="translate(150 196) rotate(-14)"><rect width="56" height="64" fill="#fff"/><rect x="5" y="5" width="46" height="44" fill="#1c3b55"/><circle cx="38" cy="16" r="5" fill="#fde9b3"/></g>
+      <g transform="translate(232 184) rotate(5)"><rect width="56" height="64" fill="#fff"/><rect x="5" y="5" width="46" height="44" fill="#f3c6cf"/><path d="M28 40 l-10 -10 a5.5 5.5 0 0 1 10 -4.5 a5.5 5.5 0 0 1 10 4.5z" fill="#c8243c"/></g>
+      <g transform="translate(312 192) rotate(16)"><rect width="56" height="64" fill="#fff"/><rect x="5" y="5" width="46" height="44" fill="#2f6b4f"/><circle cx="20" cy="22" r="6" fill="#ffb7cf"/></g>
+      <!-- body -->
+      <rect x="80" y="232" width="360" height="172" rx="14" fill="url(#wood)"/>
+      <g stroke="#4a2212" stroke-width="2" opacity=".55"><line x1="80" y1="290" x2="440" y2="290"/><line x1="80" y1="348" x2="440" y2="348"/></g>
+      <rect x="120" y="232" width="22" height="172" fill="url(#gd)"/><rect x="378" y="232" width="22" height="172" fill="url(#gd)"/>
+      <rect x="80" y="232" width="360" height="14" fill="url(#gd)"/>
+      <rect x="80" y="392" width="360" height="12" rx="4" fill="url(#gd)"/>
+      <g fill="#7a4b10"><circle cx="131" cy="262" r="3"/><circle cx="131" cy="374" r="3"/><circle cx="389" cy="262" r="3"/><circle cx="389" cy="374" r="3"/></g>
+      <!-- heart lock -->
+      <g transform="translate(260 300)"><rect x="-30" y="-30" width="60" height="62" rx="10" fill="url(#gd)"/><path d="M0 20 l-15 -15 a8.5 8.5 0 0 1 15 -7 a8.5 8.5 0 0 1 15 7z" fill="#c8243c"/><rect x="-3" y="10" width="6" height="12" rx="3" fill="#7a4b10"/></g>
+      <!-- sakura on body -->
+      <g fill="#ffb7cf"><circle cx="190" cy="270" r="6"/><circle cx="198" cy="262" r="6"/><circle cx="204" cy="272" r="6"/><circle cx="195" cy="280" r="6"/><circle cx="186" cy="278" r="5"/></g><circle cx="195" cy="271" r="3" fill="#c8243c"/>
+      <g fill="#ffb7cf"><circle cx="330" cy="356" r="5"/><circle cx="337" cy="350" r="5"/><circle cx="342" cy="358" r="5"/><circle cx="335" cy="365" r="5"/><circle cx="327" cy="363" r="4"/></g><circle cx="334" cy="357" r="2.5" fill="#c8243c"/>
+      <!-- lid -->
+      <g class="lid">
+        <path d="M80 222 L80 176 Q80 112 260 108 Q440 112 440 176 L440 222 Z" fill="url(#wood2)"/>
+        <path d="M120 222 L120 136 Q131 128 142 126 L142 222 Z" fill="url(#gd)"/>
+        <path d="M378 222 L378 126 Q389 128 400 136 L400 222 Z" fill="url(#gd)"/>
+        <rect x="76" y="210" width="368" height="16" rx="5" fill="url(#gd)"/>
+        <path d="M150 168 Q260 148 370 168" stroke="#4a2212" stroke-width="2" fill="none" opacity=".5"/>
+        <g transform="translate(260 172)"><path d="M0 14 l-12 -12 a7 7 0 0 1 12 -6 a7 7 0 0 1 12 6z" fill="#ff5c8a"/></g>
+      </g>
+    </svg>
+    <div class="tap">toca el baúl</div>
+  </div>
+</header>
+
+<style>
+.wallwrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:10px 16px 70px}
+.month{display:flex;align-items:center;gap:14px;margin:34px 0 22px}
+.month h2{margin:0;font:700 40px/1 Caveat,cursive;color:var(--gold);white-space:nowrap}
+.month::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(242,193,78,.6),transparent)}
+.month small{font-size:14px;color:var(--pink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:36px 26px}
+.pol{background:var(--cream);padding:11px 11px 0;border:0;text-align:left;color:#3b2a22;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s;position:relative;opacity:0;animation:pop .6s ease forwards}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotate(0)}to{opacity:1}}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.05)!important;box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 0 3px var(--gold);z-index:2}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e9dfe2}
+.pol .cap{font:700 23px/1.12 Caveat,cursive;padding:10px 2px 3px;min-height:2.2em;overflow-wrap:anywhere}
+.pol .dt{font-size:12.5px;color:#8a6f62;padding:0 2px 11px}
+.pol::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(255,158,192,.75);transform:rotate(-3deg)}
+.pol:nth-child(3n)::before{background:rgba(242,193,78,.75);transform:rotate(4deg)}
+.empty{text-align:center;padding:40px 16px 60px}
+.empty b{display:block;font:700 40px Caveat,cursive;color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;padding:0 16px 40px;font:700 22px Caveat,cursive;color:var(--pink)}
+</style>
+<main class="wallwrap" id="wall"></main>
+<footer>hecho con cariño por Cattito</footer>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;background:var(--cream);color:var(--ink);width:min(94vw,460px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(20,5,10,.75);backdrop-filter:blur(4px)}
 .form{padding:22px}
-.form h2{margin:0 0 14px;font:700 32px Caveat,cursive;color:#c8243c}
-.pick{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #e3b9c4;border-radius:10px;background:#fdf1f4;color:#7a5562;text-align:center;cursor:pointer;overflow:hidden;position:relative;padding:12px}
+.form h3{margin:0 0 14px;font:700 34px Caveat,cursive;color:#c8243c}
+.pick{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #e3b9c4;border-radius:12px;background:#fdf1f4;color:#7a5562;text-align:center;cursor:pointer;overflow:hidden;position:relative;padding:12px}
 .pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
 label.f{display:block;margin-top:14px;font-weight:700;font-size:15px}
-.form textarea,.form input[type=date]{display:block;width:100%;margin-top:6px;padding:10px 12px;font-size:16px;border:1.5px solid #e3c8cf;border-radius:8px;background:#fff;color:#2d1b22}
+.form textarea,.form input[type=date]{display:block;width:100%;margin-top:6px;padding:10px 12px;font-size:16px;border:1.5px solid #e3c8cf;border-radius:8px;background:#fff;color:var(--ink)}
 .form textarea{resize:vertical;min-height:70px}
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .ghost{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #c8243c;background:transparent;color:#c8243c;font-weight:700}
 .solid{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#c8243c;color:#fff;font-weight:700}
 .solid:disabled{opacity:.55;cursor:wait}
 .err{color:#b0102a;font-size:14px;margin-top:10px;min-height:1em}
-.view{padding:14px 14px 18px}
-.view img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f4eee9}
-.view .cap{font:700 28px/1.2 Caveat,cursive;margin:12px 4px 2px;overflow-wrap:anywhere}
-.view .dt{font-size:14px;color:#8a6f62;margin:0 4px}
+#lb{width:min(96vw,760px);background:transparent;box-shadow:none;overflow:visible}
+.view{background:var(--cream);padding:14px 14px 6px;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.view img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#efe6e9}
+.view .cap{font:700 32px/1.15 Caveat,cursive;margin:12px 4px 2px;overflow-wrap:anywhere;color:#3b2a22}
+.view .dt{font-size:14px;color:#8a6f62;margin:0 4px 8px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.nav button{min-width:48px;min-height:48px;border-radius:24px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;font-weight:700}
+.nav button:hover{background:rgba(255,255,255,.25)}
+.nav .x{padding:0 20px;font-size:16px}
+.nav span{color:var(--soft);font-size:14px}
 </style>
-</head>
-<body>
-<header class="hero">
-  <div class="in">
-    <div>
-      <h1>El álbum de Polarcita</h1>
-      <p>Aquí viven las fotos de la camarita. Cada foto que imprimas, tómale una foto con el celular, súbela y escríbele algo bonito.</p>
-      <button class="add" id="addBtn" type="button">Subir una foto</button><a class="back" href="index.html">Ver la carta</a>
-      <div class="note" id="note">Cargando el álbum…</div>
-    </div>
-    <svg viewBox="0 0 520 300" aria-hidden="true">
-      <path d="M0 40 C 90 30 120 5 210 18 S 360 60 520 20" fill="none" stroke="#6b3b2a" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#ffb7cf"><circle cx="60" cy="30" r="11"/><circle cx="160" cy="16" r="12"/><circle cx="300" cy="38" r="11"/><circle cx="430" cy="30" r="13"/><circle cx="500" cy="18" r="9"/></g>
-      <g fill="#f48fb1"><circle cx="60" cy="30" r="3"/><circle cx="160" cy="16" r="3"/><circle cx="300" cy="38" r="3"/><circle cx="430" cy="30" r="3"/></g>
-      <path d="M20 60 Q 260 120 500 62" fill="none" stroke="#9c7b6b" stroke-width="1.5"/>
-      <g transform="translate(70 78) rotate(-7)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#1c3b55"/><circle cx="80" cy="28" r="9" fill="#fde9b3"/><path d="M8 84 Q 40 60 70 80 T 102 76 V102 H8z" fill="#2f6b4f"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
-      <g transform="translate(205 96) rotate(4)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#f3c6cf"/><path d="M55 80 l-22 -22 a12 12 0 0 1 22 -10 a12 12 0 0 1 22 10z" fill="#c8243c"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
-      <g transform="translate(340 82) rotate(-3)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#2b2140"/><polygon points="55,24 40,52 46,52 34,72 76,72 64,52 70,52" fill="#1c6b47"/><circle cx="48" cy="48" r="2.5" fill="#e0425f"/><circle cx="62" cy="62" r="2.5" fill="#e9b949"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
-      <g fill="#ffb7cf" opacity=".9"><ellipse cx="190" cy="250" rx="7" ry="4" transform="rotate(30 190 250)"/><ellipse cx="470" cy="240" rx="7" ry="4" transform="rotate(-20 470 240)"/><ellipse cx="40" cy="260" rx="6" ry="3.5"/></g>
-    </svg>
-  </div>
-</header>
-
-<main class="wall" id="wall"></main>
-
 <dialog id="up">
   <form class="form" id="upForm">
-    <h2>Nueva foto</h2>
+    <h3>Guardar en el baúl</h3>
     <label class="pick" id="pick"><span id="pickTxt">Toca aquí para elegir la foto</span><input id="file" type="file" accept="image/*"></label>
     <label class="f" for="cap">¿Qué quieres recordar de esta foto?</label>
     <textarea id="cap" maxlength="160" placeholder="Ej.: el atardecer desde la plaza"></textarea>
@@ -92,7 +182,7 @@ label.f{display:block;margin-top:14px;font-weight:700;font-size:15px}
     <div class="err" id="err"></div>
     <div class="row">
       <button class="ghost" type="button" id="cancel">Cancelar</button>
-      <button class="solid" type="submit" id="save">Guardar en el álbum</button>
+      <button class="solid" type="submit" id="save">Guardar en el baúl</button>
     </div>
   </form>
 </dialog>
@@ -101,54 +191,93 @@ label.f{display:block;margin-top:14px;font-weight:700;font-size:15px}
     <img id="lbImg" alt="">
     <div class="cap" id="lbCap"></div>
     <div class="dt" id="lbDt"></div>
-    <div class="row"><button class="solid" type="button" id="close">Cerrar</button></div>
+  </div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Foto anterior">‹</button>
+    <span id="pos"></span>
+    <button type="button" class="x" id="close">Cerrar</button>
+    <button type="button" id="next" aria-label="Foto siguiente">›</button>
   </div>
 </dialog>
 
 <script>
-/* ====== CONFIGURACIÓN: cambia solo estas dos líneas ====== */
+/* ====== CONFIGURACIÓN (no cambiar) ====== */
 const CLOUD_NAME = "nnh2hm5h";
 const UPLOAD_PRESET = "polarcita";
-/* ========================================================= */
+/* ======================================== */
 {
 const TAG='polarcita';
 const $=id=>document.getElementById(id);
-const wall=$('wall'), note=$('note');
+const wall=$('wall'), note=$('note'), chest=$('chest');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nice=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} de ${meses[+m[2]-1]} de ${m[1]}`:''};
+const monthKey=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||'');return m?m[1]+'-'+m[2]:'sin-fecha'};
+const monthName=k=>{if(k==='sin-fecha')return 'Sin fecha';const [y,m]=k.split('-');const n=meses[+m-1];return n[0].toUpperCase()+n.slice(1)+' '+y};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ctxEsc=s=>String(s).replace(/([|=\\])/g,'\\$1');
 const url=(f,t)=>`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${t}/v${f.version}/${f.public_id.split('/').map(encodeURIComponent).join('/')}.${f.format}`;
-const configured=!CLOUD_NAME.startsWith('PON_AQUI');
-let fotos=[];
+let fotos=[], cur=0;
+
+/* pétalos */
+const cv=$('petals'),cx=cv.getContext('2d');let W,H,ps=[];
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+for(let i=0;i<46;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+3,s:Math.random()*.6+.35,w:Math.random()*6,g:Math.random()<.25});
+const loop=()=>{cx.clearRect(0,0,W,H);for(const p of ps){p.y+=p.s;p.w+=.012;p.x+=Math.sin(p.w)*.6;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.w);cx.fillStyle=p.g?'rgba(242,193,78,.75)':'rgba(255,170,200,.8)';
+  cx.beginPath();if(p.g){cx.arc(0,0,p.r*.45,0,7)}else{cx.ellipse(0,0,p.r*1.5,p.r,0,0,7)}cx.fill();cx.restore()}requestAnimationFrame(loop)};
+if(!reduce)loop();
+
+/* abrir baúl al cargar */
+setTimeout(()=>{chest.classList.remove('shut');chest.classList.add('go')},500);
 
 const render=()=>{
-  if(!fotos.length){wall.innerHTML=`<div class="empty"><b>Todavía no hay fotos</b>La primera foto de la camarita va aquí.</div>`;return}
-  wall.innerHTML=fotos.map((f,i)=>`<button class="pol" type="button" data-i="${i}" style="transform:rotate(${((i*37)%9)-4}deg)">
+  $('nFotos').textContent=fotos.length;
+  const groups=[];const map={};
+  fotos.forEach((f,i)=>{const k=monthKey(f.fecha);if(!map[k]){map[k]=[];groups.push(k)}map[k].push(i)});
+  $('nMeses').textContent=groups.filter(k=>k!=='sin-fecha').length;
+  if(!fotos.length){wall.innerHTML=`<div class="empty"><b>El baúl está esperando su primer recuerdo</b>Toca “Guardar una foto” y empieza a llenarlo.</div>`;return}
+  let n=0;
+  wall.innerHTML=groups.map(k=>`<div class="month"><h2>${esc(monthName(k))}</h2><small>${map[k].length} ${map[k].length===1?'recuerdo':'recuerdos'}</small></div>
+   <div class="grid">${map[k].map(i=>{const f=fotos[i];const d=Math.min(n++,12)*.06;return `<button class="pol" type="button" data-i="${i}" style="transform:rotate(${((i*37)%9)-4}deg);animation-delay:${d}s">
     <img src="${esc(url(f,'c_fill,g_auto,w_600,h_600,f_auto,q_auto'))}" alt="${esc(f.caption||'Foto')}" loading="lazy">
-    <div class="cap">${esc(f.caption)}</div><div class="dt">${esc(nice(f.fecha))}</div></button>`).join('');
+    <div class="cap">${esc(f.caption)}</div><div class="dt">${esc(nice(f.fecha))}</div></button>`}).join('')}</div>`).join('');
 };
 const sortF=()=>fotos.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.created||'').localeCompare(a.created||''));
 const norm=r=>({public_id:r.public_id,version:r.version,format:r.format,created:r.created_at||new Date().toISOString(),
   caption:r.context?.custom?.caption??r.context?.caption??'',fecha:r.context?.custom?.fecha??r.context?.fecha??''});
 
 const load=async()=>{
-  if(!configured){note.textContent='Falta poner el nombre de la cuenta de Cloudinary en el archivo.';render();return}
   try{const r=await fetch(`https://res.cloudinary.com/${CLOUD_NAME}/image/list/${TAG}.json?t=${Date.now()}`,{cache:'no-store'});
-    if(r.status===404){fotos=[];note.textContent='';render();return}
+    if(r.status===404){fotos=fotos.filter(f=>f.local);note.textContent='';render();return}
     if(!r.ok)throw new Error(r.status);
-    const j=await r.json();const seen=new Set(fotos.map(f=>f.public_id));
-    const got=(j.resources||[]).map(norm);const ids=new Set(got.map(f=>f.public_id));
+    const j=await r.json();const got=(j.resources||[]).map(norm);const ids=new Set(got.map(f=>f.public_id));
     fotos=got.concat(fotos.filter(f=>f.local&&!ids.has(f.public_id)));sortF();note.textContent='';render()}
-  catch(e){note.textContent='No se pudo cargar el álbum. Revisa tu conexión y recarga la página.';render()}
+  catch(e){note.textContent='No se pudo abrir el baúl. Revisa tu conexión y recarga la página.';render()}
 };
 load();
 
-wall.addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b)return;const f=fotos[+b.dataset.i];
-  $('lbImg').src=url(f,'c_limit,w_1600,f_auto,q_auto');$('lbImg').alt=f.caption||'Foto';$('lbCap').textContent=f.caption||'';$('lbDt').textContent=nice(f.fecha);$('lb').showModal()});
-$('close').onclick=()=>$('lb').close();
+/* visor */
+const show=i=>{if(!fotos.length)return;cur=(i+fotos.length)%fotos.length;const f=fotos[cur];
+  $('lbImg').src=url(f,'c_limit,w_1600,f_auto,q_auto');$('lbImg').alt=f.caption||'Foto';$('lbCap').textContent=f.caption||'';$('lbDt').textContent=nice(f.fecha);
+  $('pos').textContent=(cur+1)+' de '+fotos.length;if(!$('lb').open)$('lb').showModal()};
+wall.addEventListener('click',e=>{const b=e.target.closest('.pol');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>$('lb').close();
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
 
+/* recuerdo al azar */
+const random=()=>{chest.classList.remove('shake');void chest.offsetWidth;chest.classList.add('shake');
+  if(!fotos.length){note.textContent='Todavía no hay recuerdos en el baúl.';return}
+  setTimeout(()=>show(Math.floor(Math.random()*fotos.length)),reduce?0:550)};
+$('randBtn').onclick=random;chest.addEventListener('click',random);
+chest.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();random()}});
+
+/* subir */
 let blob=null;
 $('addBtn').onclick=()=>{blob=null;$('upForm').reset();$('date').value=today();$('err').textContent='';const im=$('pick').querySelector('img');if(im)im.remove();$('pickTxt').hidden=false;$('up').showModal()};
 $('cancel').onclick=()=>$('up').close();
@@ -158,16 +287,16 @@ const shrink=async file=>{try{const bmp=await createImageBitmap(file);const k=Ma
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('err').textContent='Preparando la foto…';blob=await shrink(f);$('err').textContent='';
   let im=$('pick').querySelector('img');if(!im){im=document.createElement('img');$('pick').prepend(im)}im.src=URL.createObjectURL(blob);im.alt='';$('pickTxt').hidden=true});
 $('upForm').addEventListener('submit',async e=>{e.preventDefault();
-  if(!configured){$('err').textContent='El álbum todavía no está configurado.';return}
   if(!blob){$('err').textContent='Primero elige una foto.';return}
-  const btn=$('save');btn.disabled=true;$('err').textContent='Subiendo… no cierres la página';
+  const btn=$('save');btn.disabled=true;$('err').textContent='Guardando… no cierres la página';
   const caption=$('cap').value.trim(), fecha=$('date').value||today();
   const fd=new FormData();fd.append('file',blob,'foto.jpg');fd.append('upload_preset',UPLOAD_PRESET);fd.append('tags',TAG);
   fd.append('context',`caption=${ctxEsc(caption)}|fecha=${ctxEsc(fecha)}`);
   try{const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:'POST',body:fd});
     const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
-    fotos.unshift({...norm(j),caption,fecha,local:true});sortF();render();$('up').close();$('upForm').reset();note.textContent='¡Foto guardada!'}
-  catch(err){$('err').textContent='No se pudo subir la foto ('+err.message+'). Inténtalo otra vez.'}
+    fotos.unshift({...norm(j),caption,fecha,local:true});sortF();render();$('up').close();$('upForm').reset();
+    note.textContent='¡Recuerdo guardado en el baúl!';chest.classList.remove('go');void chest.offsetWidth;chest.classList.add('go')}
+  catch(err){$('err').textContent='No se pudo guardar la foto ('+err.message+'). Inténtalo otra vez.'}
   finally{btn.disabled=false}});
 }
 </script>
