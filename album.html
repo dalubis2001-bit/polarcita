@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El álbum de Polarcita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7e1e6;--bg2:#efc9d2;--ink:#2d1b22;--soft:#7a5562;--red:#c8243c;--card:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));padding:36px 16px 28px}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:230px}}
+h1{margin:0;font:700 clamp(44px,8vw,72px)/1.02 Caveat,cursive;color:var(--red)}
+.hero p{margin:10px 0 20px;color:var(--soft);font-size:17px;max-width:34em}
+.add{min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(200,36,60,.3)}
+.back{display:inline-block;margin-left:14px;color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:12px;min-height:1em}
+.hero svg{width:100%;height:auto}
+
+.wall{max-width:1240px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:34px 26px}
+.pol{background:var(--card);padding:12px 12px 0;box-shadow:0 10px 24px rgba(60,20,30,.18);border:0;text-align:left;color:#3b2a22;transition:transform .25s;position:relative}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03)!important;z-index:2}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.pol .cap{font:700 23px/1.15 Caveat,cursive;padding:10px 2px 4px;min-height:2.3em;overflow-wrap:anywhere}
+.pol .dt{font-size:13px;color:#8a6f62;padding:0 2px 12px}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(244,143,177,.6)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--soft)}
+.empty b{display:block;font:700 34px Caveat,cursive;color:var(--red)}
+
+dialog{border:0;border-radius:14px;padding:0;background:var(--card);color:#2d1b22;width:min(94vw,460px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(30,10,18,.55)}
+.form{padding:22px}
+.form h2{margin:0 0 14px;font:700 32px Caveat,cursive;color:#c8243c}
+.pick{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #e3b9c4;border-radius:10px;background:#fdf1f4;color:#7a5562;text-align:center;cursor:pointer;overflow:hidden;position:relative;padding:12px}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+label.f{display:block;margin-top:14px;font-weight:700;font-size:15px}
+.form textarea,.form input[type=date]{display:block;width:100%;margin-top:6px;padding:10px 12px;font-size:16px;border:1.5px solid #e3c8cf;border-radius:8px;background:#fff;color:#2d1b22}
+.form textarea{resize:vertical;min-height:70px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.ghost{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #c8243c;background:transparent;color:#c8243c;font-weight:700}
+.solid{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#c8243c;color:#fff;font-weight:700}
+.solid:disabled{opacity:.55;cursor:wait}
+.err{color:#b0102a;font-size:14px;margin-top:10px;min-height:1em}
+.view{padding:14px 14px 18px}
+.view img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f4eee9}
+.view .cap{font:700 28px/1.2 Caveat,cursive;margin:12px 4px 2px;overflow-wrap:anywhere}
+.view .dt{font-size:14px;color:#8a6f62;margin:0 4px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div>
+      <h1>El álbum de Polarcita</h1>
+      <p>Aquí viven las fotos de la camarita. Cada foto que imprimas, tómale una foto con el celular, súbela y escríbele algo bonito.</p>
+      <button class="add" id="addBtn" type="button">Subir una foto</button><a class="back" href="index.html">Ver la carta</a>
+      <div class="note" id="note">Cargando el álbum…</div>
+    </div>
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <path d="M0 40 C 90 30 120 5 210 18 S 360 60 520 20" fill="none" stroke="#6b3b2a" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#ffb7cf"><circle cx="60" cy="30" r="11"/><circle cx="160" cy="16" r="12"/><circle cx="300" cy="38" r="11"/><circle cx="430" cy="30" r="13"/><circle cx="500" cy="18" r="9"/></g>
+      <g fill="#f48fb1"><circle cx="60" cy="30" r="3"/><circle cx="160" cy="16" r="3"/><circle cx="300" cy="38" r="3"/><circle cx="430" cy="30" r="3"/></g>
+      <path d="M20 60 Q 260 120 500 62" fill="none" stroke="#9c7b6b" stroke-width="1.5"/>
+      <g transform="translate(70 78) rotate(-7)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#1c3b55"/><circle cx="80" cy="28" r="9" fill="#fde9b3"/><path d="M8 84 Q 40 60 70 80 T 102 76 V102 H8z" fill="#2f6b4f"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
+      <g transform="translate(205 96) rotate(4)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#f3c6cf"/><path d="M55 80 l-22 -22 a12 12 0 0 1 22 -10 a12 12 0 0 1 22 10z" fill="#c8243c"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
+      <g transform="translate(340 82) rotate(-3)"><rect width="110" height="132" fill="#fff" stroke="#eadcd4"/><rect x="8" y="8" width="94" height="94" fill="#2b2140"/><polygon points="55,24 40,52 46,52 34,72 76,72 64,52 70,52" fill="#1c6b47"/><circle cx="48" cy="48" r="2.5" fill="#e0425f"/><circle cx="62" cy="62" r="2.5" fill="#e9b949"/><rect x="44" y="-6" width="24" height="16" fill="#e9b949" opacity=".8"/></g>
+      <g fill="#ffb7cf" opacity=".9"><ellipse cx="190" cy="250" rx="7" ry="4" transform="rotate(30 190 250)"/><ellipse cx="470" cy="240" rx="7" ry="4" transform="rotate(-20 470 240)"/><ellipse cx="40" cy="260" rx="6" ry="3.5"/></g>
+    </svg>
+  </div>
+</header>
+
+<main class="wall" id="wall"></main>
+
+<dialog id="up">
+  <form class="form" id="upForm">
+    <h2>Nueva foto</h2>
+    <label class="pick" id="pick"><span id="pickTxt">Toca aquí para elegir la foto</span><input id="file" type="file" accept="image/*"></label>
+    <label class="f" for="cap">¿Qué quieres recordar de esta foto?</label>
+    <textarea id="cap" maxlength="160" placeholder="Ej.: el atardecer desde la plaza"></textarea>
+    <label class="f" for="date">Fecha</label>
+    <input id="date" type="date">
+    <div class="err" id="err"></div>
+    <div class="row">
+      <button class="ghost" type="button" id="cancel">Cancelar</button>
+      <button class="solid" type="submit" id="save">Guardar en el álbum</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="lb">
+  <div class="view">
+    <img id="lbImg" alt="">
+    <div class="cap" id="lbCap"></div>
+    <div class="dt" id="lbDt"></div>
+    <div class="row"><button class="solid" type="button" id="close">Cerrar</button></div>
+  </div>
+</dialog>
+
+<script>
+/* ====== CONFIGURACIÓN: cambia solo estas dos líneas ====== */
+const CLOUD_NAME = "nnh2hm5h";
+const UPLOAD_PRESET = "polarcita";
+/* ========================================================= */
+{
+const TAG='polarcita';
+const $=id=>document.getElementById(id);
+const wall=$('wall'), note=$('note');
+const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nice=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} de ${meses[+m[2]-1]} de ${m[1]}`:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ctxEsc=s=>String(s).replace(/([|=\\])/g,'\\$1');
+const url=(f,t)=>`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${t}/v${f.version}/${f.public_id.split('/').map(encodeURIComponent).join('/')}.${f.format}`;
+const configured=!CLOUD_NAME.startsWith('PON_AQUI');
+let fotos=[];
+
+const render=()=>{
+  if(!fotos.length){wall.innerHTML=`<div class="empty"><b>Todavía no hay fotos</b>La primera foto de la camarita va aquí.</div>`;return}
+  wall.innerHTML=fotos.map((f,i)=>`<button class="pol" type="button" data-i="${i}" style="transform:rotate(${((i*37)%9)-4}deg)">
+    <img src="${esc(url(f,'c_fill,g_auto,w_600,h_600,f_auto,q_auto'))}" alt="${esc(f.caption||'Foto')}" loading="lazy">
+    <div class="cap">${esc(f.caption)}</div><div class="dt">${esc(nice(f.fecha))}</div></button>`).join('');
+};
+const sortF=()=>fotos.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.created||'').localeCompare(a.created||''));
+const norm=r=>({public_id:r.public_id,version:r.version,format:r.format,created:r.created_at||new Date().toISOString(),
+  caption:r.context?.custom?.caption??r.context?.caption??'',fecha:r.context?.custom?.fecha??r.context?.fecha??''});
+
+const load=async()=>{
+  if(!configured){note.textContent='Falta poner el nombre de la cuenta de Cloudinary en el archivo.';render();return}
+  try{const r=await fetch(`https://res.cloudinary.com/${CLOUD_NAME}/image/list/${TAG}.json?t=${Date.now()}`,{cache:'no-store'});
+    if(r.status===404){fotos=[];note.textContent='';render();return}
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();const seen=new Set(fotos.map(f=>f.public_id));
+    const got=(j.resources||[]).map(norm);const ids=new Set(got.map(f=>f.public_id));
+    fotos=got.concat(fotos.filter(f=>f.local&&!ids.has(f.public_id)));sortF();note.textContent='';render()}
+  catch(e){note.textContent='No se pudo cargar el álbum. Revisa tu conexión y recarga la página.';render()}
+};
+load();
+
+wall.addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b)return;const f=fotos[+b.dataset.i];
+  $('lbImg').src=url(f,'c_limit,w_1600,f_auto,q_auto');$('lbImg').alt=f.caption||'Foto';$('lbCap').textContent=f.caption||'';$('lbDt').textContent=nice(f.fecha);$('lb').showModal()});
+$('close').onclick=()=>$('lb').close();
+
+let blob=null;
+$('addBtn').onclick=()=>{blob=null;$('upForm').reset();$('date').value=today();$('err').textContent='';const im=$('pick').querySelector('img');if(im)im.remove();$('pickTxt').hidden=false;$('up').showModal()};
+$('cancel').onclick=()=>$('up').close();
+const shrink=async file=>{try{const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.86))}catch(e){return file}};
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('err').textContent='Preparando la foto…';blob=await shrink(f);$('err').textContent='';
+  let im=$('pick').querySelector('img');if(!im){im=document.createElement('img');$('pick').prepend(im)}im.src=URL.createObjectURL(blob);im.alt='';$('pickTxt').hidden=true});
+$('upForm').addEventListener('submit',async e=>{e.preventDefault();
+  if(!configured){$('err').textContent='El álbum todavía no está configurado.';return}
+  if(!blob){$('err').textContent='Primero elige una foto.';return}
+  const btn=$('save');btn.disabled=true;$('err').textContent='Subiendo… no cierres la página';
+  const caption=$('cap').value.trim(), fecha=$('date').value||today();
+  const fd=new FormData();fd.append('file',blob,'foto.jpg');fd.append('upload_preset',UPLOAD_PRESET);fd.append('tags',TAG);
+  fd.append('context',`caption=${ctxEsc(caption)}|fecha=${ctxEsc(fecha)}`);
+  try{const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:'POST',body:fd});
+    const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+    fotos.unshift({...norm(j),caption,fecha,local:true});sortF();render();$('up').close();$('upForm').reset();note.textContent='¡Foto guardada!'}
+  catch(err){$('err').textContent='No se pudo subir la foto ('+err.message+'). Inténtalo otra vez.'}
+  finally{btn.disabled=false}});
+}
+</script>
+</body>
+</html>
